@@ -1,0 +1,35 @@
+{    
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyAccessToRole",
+      "Effect": "Deny",
+      "Action": [
+        "iam:AttachRolePolicy",
+        "iam:DeleteRole",
+        "iam:DeleteRolePermissionsBoundary",
+        "iam:DeleteRolePolicy",
+        "iam:DetachRolePolicy",
+        "iam:PutRolePermissionsBoundary",
+        "iam:PutRolePolicy",
+        "iam:UpdateAssumeRolePolicy",
+        "iam:UpdateRole",
+        "iam:UpdateRoleDescription"
+      ],
+      "Resource": [
+        "arn:aws:iam::*:role/role-to-protect"
+      ]
+    },
+    {
+      "Sid": "DenyAccessToShibbolethIDP",
+      "Effect": "Deny",
+      "Action": [
+        "iam:DeleteSAMLProvider",
+        "iam:UpdateSAMLProvider"
+      ],
+      "Resource": [
+        "arn:aws:iam::*:saml-provider/idp-to-protect"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+	"Version": "2012-10-17",
+	"Statement": [
+		{
+			"Sid": "PreventResourceSharing",
+			"Effect": "Deny",
+			"Action": [
+				"ram:AssociateResourceShare",
+				"ram:CreateResourceShare",
+				"ram:DeleteResourceShare",
+				"ram:EnableSharingWithAwsOrganization"
+			],
+			"Resource": [
+				"*"
+			]
+		}
+	]
+}
